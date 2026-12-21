@@ -2,6 +2,25 @@
 
 在 Paseo 侧边栏常驻显示 Linux 服务器上的 NVIDIA GPU 利用率和显存占用。每张卡一个双环，点选即可查看对应 GPU 的负载历史。
 
+## 从 GitHub 安装
+
+在运行 **Paseo Daemon** 的 Linux 服务器上，用启动 Daemon 的账号执行。请先确认该账号可以运行 `git` 和 `nvidia-smi`，并且 Paseo 已启用插件支持。
+
+```sh
+paseo plugin add git:wadaxiyang/paseo-gpu
+paseo plugin ls paseo-gpu
+```
+
+看到 `running` 后，在 Paseo 客户端按提示允许加载 **Paseo GPU**。也可以在 **Settings → Plugins → Plugin source** 填入 `git:wadaxiyang/paseo-gpu` 安装。[官方安装说明](https://paseo.sh/docs/plugins)中的 `git:` 前缀表示直接从 GitHub 安装，请保留该前缀。
+
+侧栏默认自动显示 NVIDIA GPU。要在聊天输入框旁显示 GPU 利用率和显存占比，打开 **Settings → Plugins → Paseo GPU → GPU widget**，将 **Composer metrics** 设为 **GPU**。选择 **All metrics** 可以同时显示 CPU 和内存。
+
+原版 `machine-status` 可以保留。两个插件同时启用会分别采集数据。确认新版正常后，若只想保留一个入口，可执行 `paseo plugin disable machine-status` 暂停原版。
+
+后续更新请执行 `paseo plugin update paseo-gpu`。若安装后没有正常运行，用 `paseo plugin logs paseo-gpu` 查看日志。
+
+[本地安装、配置和回退说明](GPU.md) · [验证记录和截图](docs/gpu/verification.md) · [更新记录](CHANGELOG.md)
+
 ## 项目来源
 
 这是我（[wadaxiyang](https://github.com/wadaxiyang)）基于 [dutchakdev 的 Machine Activity 0.7.2](https://github.com/dutchakdev/paseo-plugin-machine-status/tree/095e91c93ef2736bc8c03b0f30f5e2ec02d5e6b0) 做的个人修改版。感谢原作者开源。原项目可在 [Paseo 插件市场](https://paseo.sh/plugins/dutchakdev/machine-status) 找到。Paseo GPU 由我独立维护，保留原作者版权和 [MIT 许可证](LICENSE)。
@@ -9,21 +28,6 @@
 我主要增加了常驻 GPU 仪表盘、聊天输入框旁的 GPU 指标、多卡筛选和按设备保存的布局设置。原有的 CPU、内存、磁盘、进程、端口和 Docker 管理功能都保留了。
 
 ![Paseo GPU 在 Paseo Web 中显示四张模拟 A100](assets/paseo-gpu.png)
-
-## 安装
-
-在运行 Paseo Daemon 的机器上解压或克隆本项目，进入项目根目录，确认当前账号可以运行 `nvidia-smi`，再执行以下命令。
-
-```sh
-paseo plugin add "$PWD"
-paseo plugin ls paseo-gpu
-```
-
-打开 **Settings → Plugins → Paseo GPU → GPU widget**。在 **Composer metrics** 中选择 **GPU**，即可把默认的 CPU 和内存读数换成 GPU 利用率与显存占比。选择 **All metrics** 可以同时显示两组指标。
-
-插件 ID 为 `paseo-gpu`，与原版 `machine-status` 分开安装和保存设置，无需卸载原版。只想保留一个入口时，可以用 `paseo plugin disable machine-status` 暂停原版。两个插件同时启用会分别采集数据。
-
-[中文配置、升级和回退说明](GPU.md) · [验证记录和截图](docs/gpu/verification.md) · [更新记录](CHANGELOG.md)
 
 ## About this fork
 

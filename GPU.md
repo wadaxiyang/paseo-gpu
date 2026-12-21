@@ -8,6 +8,15 @@
 
 Paseo GPU 与原版 Machine Activity 使用不同的插件 ID，可同时安装。旧版的设备设置不会自动迁移。若只需要一套监控，执行 `paseo plugin disable machine-status` 暂停原版，避免重复的侧栏入口、Pill 和采样。若之前用相同路径安装过旧 ID 的开发版，请将新插件解压到独立目录。
 
+以下三种安装方式任选一种。若已安装 `paseo-gpu`，请参考下方的升级说明。
+
+**从 GitHub 安装（推荐）**。Daemon 需要能运行 Git 并访问 GitHub。无需手动克隆仓库或安装 npm 依赖。
+
+```sh
+paseo plugin add git:wadaxiyang/paseo-gpu
+paseo plugin ls paseo-gpu
+```
+
 **项目目录安装**。在本项目根目录执行，保持该目录长期可用。无需在 Daemon 额外安装 npm 依赖。
 
 ```sh
@@ -58,7 +67,9 @@ nvidia-smi --query-gpu=pci.bus_id,utilization.gpu,memory.used,memory.total,tempe
 
 ## 升级和同步
 
-同一目录升级时，用新代码更新目录并执行 `paseo plugin reload paseo-gpu`。若更换目录，先解压至新目录，再按安装步骤切换注册。请保留旧目录直至验证完成。原版插件市场更新不会包含本地修改。
+从 GitHub 安装的用户执行 `paseo plugin update paseo-gpu`，查看并确认更新。只检查是否有新版本可执行 `paseo plugin update paseo-gpu --check`。
+
+本地目录安装的用户用新代码更新目录并执行 `paseo plugin reload paseo-gpu`。如要从本地目录改为 GitHub 来源，先记录原目录，再用 `paseo plugin remove paseo-gpu` 移除旧注册，然后按上面的 GitHub 安装步骤操作。请保留旧目录直至验证完成。
 
 本项目在 `main` 分支独立维护。同步上游时，可在单独的目录克隆原项目，比较基准提交和上游最新版，挑选需要的文件生成补丁，然后在本项目中检查并应用。这样本地日志只记录本项目的提交。
 
