@@ -1,0 +1,14 @@
+{
+  "id": "paseo-gpu",
+  "name": "Paseo GPU",
+  "icon": "assets/icon.png",
+  "media": [
+    "assets/paseo-gpu.png",
+    "assets/machine-overview.png",
+    "assets/machine-widget.png",
+    "assets/machine-settings.png",
+    "assets/machine-ports.png",
+    "assets/machine-docker.png"
+  ],
+  "requirements": { "paseo": ">=0.11.0" }
+}
